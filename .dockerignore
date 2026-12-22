@@ -1,0 +1,10 @@
+**/bin
+**/obj
+**/node_modules
+**/dist
+src/AntiCrm.Api/wwwroot
+data
+.env
+*.db*
+FINALE-*.xlsx
+tests

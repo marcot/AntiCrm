@@ -1,0 +1,83 @@
+---
+import '@fontsource/ibm-plex-sans/400.css'
+import '@fontsource/ibm-plex-sans/500.css'
+import '@fontsource/ibm-plex-sans/600.css'
+import '@fontsource/ibm-plex-sans/700.css'
+import '../styles/site.css'
+
+interface Props {
+  title: string
+  description: string
+  path?: string
+  indicizza?: boolean
+}
+const { title, description, path = '/', indicizza = true } = Astro.props
+const url = new URL(path, Astro.site ?? 'https://example.com').toString()
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b5560" />
+    {!indicizza && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="anticrm" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
+    <div class="pagina">
+      <header class="testata">
+        <div class="cintura">
+          <a class="marca" href="/" aria-label="anticrm, pagina iniziale">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <defs>
+              <linearGradient id="sito-fondo" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#3B82F6"/>
+              <stop offset="0.5" stop-color="#7C3AED"/>
+              <stop offset="1" stop-color="#EC4899"/>
+              </linearGradient>
+              <radialGradient id="sito-luce" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(8 5) rotate(45) scale(26)">
+              <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="sito-punto" x1="23.5" y1="6.5" x2="27.5" y2="10.5" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FDE047"/>
+              <stop offset="1" stop-color="#FB923C"/>
+              </linearGradient>
+              </defs>
+              <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#sito-fondo)"/>
+              <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#sito-luce)"/>
+              <path d="M21.12 23.89Q19.92 23.89 19.13 23.14Q18.33 22.39 18.12 21.12H17.94Q17.58 22.66 16.35 23.45Q15.11 24.25 13.31 24.25Q10.94 24.25 9.67 22.99Q8.41 21.73 8.41 19.65Q8.41 17.16 10.23 15.94Q12.05 14.72 15.17 14.72H17.67V13.73Q17.67 12.59 17.07 11.91Q16.47 11.24 15.05 11.24Q13.73 11.24 12.95 11.81Q12.17 12.38 11.66 13.1L9.01 10.76Q9.97 9.34 11.43 8.55Q12.89 7.75 15.38 7.75Q18.75 7.75 20.43 9.22Q22.12 10.7 22.12 13.52V20.43H23.59V23.89ZM14.96 21.15Q16.08 21.15 16.87 20.67Q17.67 20.19 17.67 19.11V17.25H15.5Q12.89 17.25 12.89 19.02V19.47Q12.89 20.34 13.43 20.75Q13.97 21.15 14.96 21.15Z" fill="#fff"/>
+              <circle cx="25.6" cy="8.4" r="2.3" fill="url(#sito-punto)"/>
+            </svg>
+            anticrm
+          </a>
+          <nav class="accessi" aria-label="Accesso">
+            <!-- Futuro: qui compare «Registrati» (/app/registrati) accanto ad «Accedi». -->
+            <a class="btn btn-primario" href="#beta"><span class="lungo">Iscriviti alla beta</span><span class="corto">Iscriviti</span></a>
+            <a class="btn" href="/app/sign-in">Accedi</a>
+          </nav>
+        </div>
+      </header>
+      <main id="contenuto" tabindex="-1">
+        <slot />
+      </main>
+      <footer class="piede">
+        <div class="cintura">
+          <span>anticrm · beta su iscrizione</span>
+          <a href="/privacy/">Informativa sulla privacy</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

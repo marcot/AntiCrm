@@ -1,0 +1,29 @@
+services:
+  anticrm:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file: .env
+    environment:
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:8080}
+      WHATSAPP_BRIDGE_URL: http://whatsapp-baileys:3210
+      WHATSAPP_BRIDGE_SECRET: ${WHATSAPP_BRIDGE_SECRET:-}
+    volumes:
+      - anticrm-data:/data
+    restart: unless-stopped
+  whatsapp-baileys:
+    build: ./services/whatsapp-baileys
+    profiles: [whatsapp]
+    environment:
+      ANTICRM_API_URL: http://anticrm:8080
+      WHATSAPP_BRIDGE_SECRET: ${WHATSAPP_BRIDGE_SECRET:-}
+      WHATSAPP_AUTH_KEY: ${WHATSAPP_AUTH_KEY:-}
+      WHATSAPP_AUTH_DB: /data/auth.db
+      WHATSAPP_PHONE_NUMBER: ${WHATSAPP_PHONE_NUMBER:-}
+    volumes:
+      - whatsapp-auth:/data
+    restart: unless-stopped
+
+volumes:
+  anticrm-data:
+  whatsapp-auth:

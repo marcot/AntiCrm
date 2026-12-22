@@ -1,0 +1,319 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './theme.css';
+
+/* Le classi `font-*` si compongono a runtime (`font-${font}`): vanno generate qui, non dedotte dal sorgente.
+   Tenere allineato a `fonts` in src/config/fonts.ts. */
+@source inline(
+  'font-{inter,manrope,dm-sans,plus-jakarta-sans,work-sans,ibm-plex-sans,source-sans-3,nunito-sans,figtree,system}'
+);
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(
+        in oklab,
+        var(--muted-foreground) 55%,
+        transparent
+      )
+      transparent;
+  }
+
+  html {
+    @apply overflow-x-hidden;
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    @apply min-h-svh w-full bg-background text-foreground;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Override Radix scroll locking for sticky headers */
+  body[data-scroll-locked] {
+    overflow: unset !important;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Prevent focus zoom on mobile devices */
+  @media screen and (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: max(16px, 1rem) !important;
+    }
+  }
+}
+
+/* Preferenze di accessibilità dell'utente. Il testo scala con i token in rem,
+   mentre i controlli mobile mantengono almeno 16px per evitare lo zoom al focus. */
+html[data-font-size='large'] {
+  font-size: 112.5%;
+}
+
+html[data-font-size='larger'] {
+  font-size: 125%;
+}
+
+html[data-contrast='high'] {
+  --foreground: oklch(0.16 0.025 250);
+  --muted-foreground: oklch(0.32 0.03 250);
+  --primary: oklch(0.3 0.12 218);
+  --border: oklch(0.69 0.02 240);
+  --input: oklch(0.58 0.022 240);
+  --ring: oklch(0.32 0.12 218);
+  --accent: oklch(0.87 0.035 220);
+  --accent-foreground: oklch(0.18 0.07 220);
+  --sidebar-border: var(--border);
+}
+
+html.dark[data-contrast='high'] {
+  --foreground: oklch(0.98 0.006 235);
+  --muted-foreground: oklch(0.86 0.018 240);
+  --primary: oklch(0.82 0.105 213);
+  --border: oklch(0.57 0.02 250);
+  --input: oklch(0.61 0.02 250);
+  --ring: oklch(0.86 0.09 215);
+  --accent: oklch(0.37 0.045 220);
+  --accent-foreground: oklch(0.96 0.02 220);
+  --sidebar-border: var(--border);
+}
+
+html[data-focus='strong'] :focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+html[data-motion='reduce'],
+html[data-motion='reduce'] * {
+  scroll-behavior: auto !important;
+}
+
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ─── Sonner notifications — visible, calm, readable ─── */
+
+/* Container: top-center, never competes with page content */
+[data-sonner-toaster] {
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  pointer-events: none;
+  width: auto;
+}
+
+[data-sonner-toaster] > * {
+  pointer-events: auto;
+}
+
+/* Base toast */
+.sonner-toast {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  padding: 0.75rem 1rem;
+  box-shadow: none;
+  font-family: var(--font-ibm-plex-sans), var(--font-system);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  max-width: 420px;
+}
+
+/* Error: semantic red tint and full border */
+.sonner-toast--error {
+  background: oklch(0.96 0.08 27) !important;
+  color: oklch(0.26 0.2 27) !important;
+  border-color: oklch(0.8 0.14 27) !important;
+}
+.dark .sonner-toast--error {
+  background: oklch(0.24 0.06 27) !important;
+  color: oklch(0.94 0.12 27) !important;
+  border-color: oklch(0.4 0.1 27) !important;
+}
+
+/* Success: clean, neutral surface */
+.sonner-toast--success {
+  background: var(--popover) !important;
+  color: var(--popover-foreground) !important;
+  border-color: var(--border) !important;
+}
+
+/* Warning: amber bar and background */
+.sonner-toast--warning {
+  background: oklch(0.97 0.04 90) !important;
+  color: oklch(0.16 0.16 50) !important;
+  border-color: oklch(0.78 0.12 85) !important;
+}
+.dark .sonner-toast--warning {
+  background: oklch(0.22 0.04 85) !important;
+  color: oklch(0.96 0.08 75) !important;
+  border-color: oklch(0.36 0.06 80) !important;
+}
+
+/* Info: same as default */
+.sonner-toast--info {
+  background: var(--popover) !important;
+  color: var(--popover-foreground) !important;
+  border-color: var(--border) !important;
+}
+
+/* Title bold, message normal */
+.sonner-toast [data-title] {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  margin-bottom: 0.15rem;
+}
+
+.sonner-toast [data-message] {
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Dismiss button — subtle, matches tone */
+.sonner-toast [data-close-button] {
+  background: transparent;
+  border: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 0.2rem;
+  transition: color 0.15s, background 0.15s;
+}
+
+.sonner-toast [data-close-button]:hover {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Icons aligned with flat design */
+.sonner-toast [data-icon] {
+  margin-right: 0.5rem;
+}
+
+/* Spacing between stacked toasts */
+[data-sonner-toaster] {
+  gap: 0.5rem;
+}
+
+/* ─── End Sonner styles ─── */
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility faded-bottom {
+  @apply after:pointer-events-none after:absolute after:inset-s-0 after:bottom-0 after:hidden after:h-32 after:w-full after:rounded-b-2xl after:bg-[linear-gradient(180deg,transparent_10%,var(--background)_70%)] md:after:block;
+}
+
+/* Area di setup: il campo e la navigazione usano una variante cromatica propria. */
+@utility setup-surface {
+  --muted-foreground: oklch(0.4 0.04 242);
+
+  @variant dark {
+    --muted-foreground: oklch(0.78 0.018 232);
+  }
+}
+
+/* Le tabelle sono superfici operative: la barra resta visibile anche con scrollbar overlay. */
+[data-slot='table-container'] {
+  scrollbar-gutter: stable both-edges;
+}
+
+[data-slot='table-container']::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+[data-slot='table-container']::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+
+[data-slot='table-container']::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+  border: 2px solid var(--muted);
+  border-radius: 5px;
+}
+
+[data-slot='table-container']::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+[data-slot='table-container']:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* styles.css */
+.CollapsibleContent {
+  overflow: hidden;
+}
+.CollapsibleContent[data-state='open'] {
+  animation: slideDown 300ms ease-out;
+}
+.CollapsibleContent[data-state='closed'] {
+  animation: slideUp 300ms ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* Banner di impersonazione: la sidebar fissa parte sotto il banner (altezza in --banner-impersonazione). */
+:root {
+  --banner-impersonazione: 0px;
+}
+[data-slot='sidebar-container'] {
+  top: var(--banner-impersonazione);
+  height: calc(100svh - var(--banner-impersonazione));
+}

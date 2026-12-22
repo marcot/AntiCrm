@@ -1,0 +1,745 @@
+{
+ "sorgente": "77af44f",
+ "normalize_company_name": {
+  "INSOFT OSRA S.R.L.": "insoft osra",
+  "18Months S.r.l.": "18months",
+  "5G SOCIETA' A RESPONSABILITA' LIMITATA": "5g societa a responsabilita limitata",
+  "@CULT S.R.L.": "cult",
+  "01 INFORMATICA S.R.L.": "01 informatica",
+  "Società Benefit (in liquidazione) S.p.A.": "societa benefit",
+  "M.C.G. Management Consultance Group S.r.l.": "mcg management consultance",
+  "ACME Informatica S.p.A.": "acme informatica",
+  "Thron S.p.A.": "thron",
+  "Gruppo Insoft \\ Sispac": "gruppo insoft sispac",
+  "Ç'est Ñice GmbH & Co. KG": "c est nice",
+  "": ""
+ },
+ "name_similarity": [
+  [
+   "insoft osra",
+   "insoft osra",
+   1.0
+  ],
+  [
+   "informatica",
+   "qs informatica",
+   0.69
+  ],
+  [
+   "acme",
+   "acme informatica",
+   0.45
+  ],
+  [
+   "thron",
+   "thron spa",
+   0.6071428571428572
+  ],
+  [
+   "datalab",
+   "data lab",
+   0.4666666666666667
+  ],
+  [
+   "abc",
+   "xyz",
+   0.0
+  ],
+  [
+   "acme ventures company builder",
+   "acme ventures",
+   0.5595238095238095
+  ],
+  [
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbb",
+   0.48
+  ]
+ ],
+ "registrable_domain": {
+  "https://www.insoftosra.it/contatti/": "insoftosra.it",
+  "www.18months.it": "18months.it",
+  "info@atcult.it": "atcult.it",
+  "acme.co.uk": "acme.co.uk",
+  "http://sub.example.com:8080/x": "example.com",
+  "ACME S.P.A.": "",
+  "": "",
+  "localhost": "",
+  "192.168.1.1": "",
+  "https://it.linkedin.com/company/thron": "linkedin.com"
+ },
+ "domain_label": {
+  "https://www.insoftosra.it/contatti/": "insoftosra",
+  "www.18months.it": "18months",
+  "info@atcult.it": "atcult",
+  "acme.co.uk": "acme",
+  "http://sub.example.com:8080/x": "example",
+  "ACME S.P.A.": "",
+  "": "",
+  "localhost": "",
+  "192.168.1.1": "",
+  "https://it.linkedin.com/company/thron": "linkedin"
+ },
+ "classify_input": {
+  "https://www.thron.com": "domain",
+  "https://www.linkedin.com/company/thron/": "linkedin",
+  "THRON S.p.A.": "name",
+  "data-services.it": "domain",
+  "Insoft Osra S.r.l.": "name",
+  "https://www.insoftosra.it/contatti/": "domain",
+  "www.18months.it": "domain",
+  "info@atcult.it": "name",
+  "acme.co.uk": "domain",
+  "http://sub.example.com:8080/x": "domain",
+  "ACME S.P.A.": "name",
+  "": "name",
+  "localhost": "name",
+  "192.168.1.1": "name",
+  "https://it.linkedin.com/company/thron": "linkedin"
+ },
+ "slug_candidates": {
+  "https://www.thron.com": [
+   "thron",
+   "thron-srl",
+   "thron-spa"
+  ],
+  "https://www.linkedin.com/company/thron/": [
+   "linkedin",
+   "linkedin-srl",
+   "linkedin-spa"
+  ],
+  "THRON S.p.A.": [
+   "thron",
+   "thron-srl",
+   "thron-spa"
+  ],
+  "data-services.it": [
+   "data-services",
+   "dataservices",
+   "data-services-srl"
+  ],
+  "Insoft Osra S.r.l.": [
+   "insoft-osra",
+   "insoftosra",
+   "insoft-osra-srl"
+  ]
+ },
+ "search_terms": [
+  [
+   "https://www.data-services.it",
+   "domain",
+   "Data Services S.r.l.",
+   [
+    "data-services",
+    "data services"
+   ]
+  ],
+  [
+   "THRON S.p.A.",
+   "name",
+   "",
+   [
+    "thron"
+   ]
+  ],
+  [
+   "thron.com",
+   "domain",
+   "",
+   [
+    "thron"
+   ]
+  ]
+ ],
+ "canonical_company_url": {
+  "thron": "https://www.linkedin.com/company/thron/",
+  "https://it.linkedin.com/company/thron?x=1": "https://www.linkedin.com/company/thron/",
+  "": ""
+ },
+ "extract_universal_name": {
+  "thron": "thron",
+  "https://it.linkedin.com/company/thron/": "thron",
+  "https://x.it/a": ""
+ },
+ "score": [
+  {
+   "name": "THRON",
+   "website": "https://www.thron.com",
+   "rank": 0,
+   "query": "https://www.thron.com",
+   "mode": "domain",
+   "hint": "",
+   "confidence": 0.98,
+   "reasons": [
+    "domain_exact",
+    "name_agrees",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "THRON",
+   "website": "https://www.thron.com",
+   "rank": 0,
+   "query": "THRON S.p.A.",
+   "mode": "name",
+   "hint": "",
+   "confidence": 0.93,
+   "reasons": [
+    "name_similarity=1.00",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "THRON",
+   "website": "https://www.thron.com",
+   "rank": 0,
+   "query": "dataservices.it",
+   "mode": "domain",
+   "hint": "Data Services S.r.l.",
+   "confidence": 0.4856,
+   "reasons": [
+    "name_similarity=0.11",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "THRON",
+   "website": "https://www.thron.com",
+   "rank": 0,
+   "query": "insoftosra.it",
+   "mode": "domain",
+   "hint": "INSOFT OSRA S.R.L.",
+   "confidence": 0.4613,
+   "reasons": [
+    "name_similarity=0.06",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "Thron Inc",
+   "website": "thron.io",
+   "rank": 1,
+   "query": "https://www.thron.com",
+   "mode": "domain",
+   "hint": "",
+   "confidence": 0.9,
+   "reasons": [
+    "domain_partial",
+    "name_agrees"
+   ]
+  },
+  {
+   "name": "Thron Inc",
+   "website": "thron.io",
+   "rank": 1,
+   "query": "THRON S.p.A.",
+   "mode": "name",
+   "hint": "",
+   "confidence": 0.9,
+   "reasons": [
+    "name_similarity=1.00"
+   ]
+  },
+  {
+   "name": "Thron Inc",
+   "website": "thron.io",
+   "rank": 1,
+   "query": "dataservices.it",
+   "mode": "domain",
+   "hint": "Data Services S.r.l.",
+   "confidence": 0.4556,
+   "reasons": [
+    "name_similarity=0.11"
+   ]
+  },
+  {
+   "name": "Thron Inc",
+   "website": "thron.io",
+   "rank": 1,
+   "query": "insoftosra.it",
+   "mode": "domain",
+   "hint": "INSOFT OSRA S.R.L.",
+   "confidence": 0.4313,
+   "reasons": [
+    "name_similarity=0.06"
+   ]
+  },
+  {
+   "name": "Throne Studio",
+   "website": "",
+   "rank": 0,
+   "query": "https://www.thron.com",
+   "mode": "domain",
+   "hint": "",
+   "confidence": 0.5689,
+   "reasons": [
+    "name_similarity=0.28",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "Throne Studio",
+   "website": "",
+   "rank": 0,
+   "query": "THRON S.p.A.",
+   "mode": "name",
+   "hint": "",
+   "confidence": 0.5689,
+   "reasons": [
+    "name_similarity=0.28",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "Throne Studio",
+   "website": "",
+   "rank": 0,
+   "query": "dataservices.it",
+   "mode": "domain",
+   "hint": "Data Services S.r.l.",
+   "confidence": 0.5069,
+   "reasons": [
+    "name_similarity=0.15",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "Throne Studio",
+   "website": "",
+   "rank": 0,
+   "query": "insoftosra.it",
+   "mode": "domain",
+   "hint": "INSOFT OSRA S.R.L.",
+   "confidence": 0.4717,
+   "reasons": [
+    "name_similarity=0.08",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "Insoft Osra",
+   "website": "insoftosra.it",
+   "rank": 2,
+   "query": "https://www.thron.com",
+   "mode": "domain",
+   "hint": "",
+   "confidence": 0.4625,
+   "reasons": [
+    "name_similarity=0.12"
+   ]
+  },
+  {
+   "name": "Insoft Osra",
+   "website": "insoftosra.it",
+   "rank": 2,
+   "query": "THRON S.p.A.",
+   "mode": "name",
+   "hint": "",
+   "confidence": 0.4625,
+   "reasons": [
+    "name_similarity=0.12"
+   ]
+  },
+  {
+   "name": "Insoft Osra",
+   "website": "insoftosra.it",
+   "rank": 2,
+   "query": "dataservices.it",
+   "mode": "domain",
+   "hint": "Data Services S.r.l.",
+   "confidence": 0.4208,
+   "reasons": [
+    "name_similarity=0.04"
+   ]
+  },
+  {
+   "name": "Insoft Osra",
+   "website": "insoftosra.it",
+   "rank": 2,
+   "query": "insoftosra.it",
+   "mode": "domain",
+   "hint": "INSOFT OSRA S.R.L.",
+   "confidence": 0.95,
+   "reasons": [
+    "domain_exact",
+    "name_agrees"
+   ]
+  },
+  {
+   "name": "Data Services",
+   "website": "dataservices.fr",
+   "rank": 0,
+   "query": "https://www.thron.com",
+   "mode": "domain",
+   "hint": "",
+   "confidence": 0.4856,
+   "reasons": [
+    "name_similarity=0.11",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "Data Services",
+   "website": "dataservices.fr",
+   "rank": 0,
+   "query": "THRON S.p.A.",
+   "mode": "name",
+   "hint": "",
+   "confidence": 0.4856,
+   "reasons": [
+    "name_similarity=0.11",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "Data Services",
+   "website": "dataservices.fr",
+   "rank": 0,
+   "query": "dataservices.it",
+   "mode": "domain",
+   "hint": "Data Services S.r.l.",
+   "confidence": 0.93,
+   "reasons": [
+    "domain_partial",
+    "name_agrees",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "Data Services",
+   "website": "dataservices.fr",
+   "rank": 0,
+   "query": "insoftosra.it",
+   "mode": "domain",
+   "hint": "INSOFT OSRA S.R.L.",
+   "confidence": 0.4717,
+   "reasons": [
+    "name_similarity=0.08",
+    "top_hit"
+   ]
+  },
+  {
+   "name": "",
+   "website": "",
+   "rank": 0,
+   "query": "https://www.thron.com",
+   "mode": "domain",
+   "hint": "",
+   "confidence": 0.0,
+   "reasons": []
+  },
+  {
+   "name": "",
+   "website": "",
+   "rank": 0,
+   "query": "THRON S.p.A.",
+   "mode": "name",
+   "hint": "",
+   "confidence": 0.0,
+   "reasons": []
+  },
+  {
+   "name": "",
+   "website": "",
+   "rank": 0,
+   "query": "dataservices.it",
+   "mode": "domain",
+   "hint": "Data Services S.r.l.",
+   "confidence": 0.0,
+   "reasons": []
+  },
+  {
+   "name": "",
+   "website": "",
+   "rank": 0,
+   "query": "insoftosra.it",
+   "mode": "domain",
+   "hint": "INSOFT OSRA S.R.L.",
+   "confidence": 0.0,
+   "reasons": []
+  }
+ ],
+ "company_shell": null,
+ "company_page": {
+  "universal_name": "thron",
+  "name": "THRON",
+  "company_id": "640409",
+  "website": "https://www.thron.com",
+  "confidence": 0.0,
+  "reasons": [],
+  "rank": 0,
+  "about": {
+   "website": "https://www.thron.com",
+   "industry": "Software Development",
+   "size": "51-200 employees",
+   "headquarters": "Piazzola Sul Brenta, Padova",
+   "organizationType": "Privately Held",
+   "foundedOn": "2000",
+   "specialties": "Omnichannel, Web Collaboration, Content Intelligence, Live Streaming, Workflow Management, Product Information Management, Customer Experience, Digital Asset Management, Artificial Intelligence, Enterprise Cloud Computing, Marketing Software, Publishing on Demand, and MRM"
+  }
+ },
+ "search_html": [
+  {
+   "universal_name": "thron",
+   "name": "THRON",
+   "company_id": "",
+   "website": "",
+   "confidence": 0.0,
+   "reasons": [],
+   "rank": 0,
+   "about": {}
+  },
+  {
+   "universal_name": "thron-inc",
+   "name": "Thron & Co",
+   "company_id": "",
+   "website": "",
+   "confidence": 0.0,
+   "reasons": [],
+   "rank": 1,
+   "about": {}
+  }
+ ],
+ "people_search": [
+  {
+   "name": "Luca Cappello",
+   "role": "Senior IT infrastructure manager presso Beta Tool S.r.L.",
+   "linkedin_url": "https://www.linkedin.com/in/lucacapp77/"
+  },
+  {
+   "name": "Giovanni Dell'Oro",
+   "role": "IT Infrastructure Manager - Beta Tool S.r.l.",
+   "linkedin_url": "https://www.linkedin.com/in/giovanni-dell-oro-41c7d2e1/"
+  },
+  {
+   "name": "Luca Galetti",
+   "role": "Tecnico Sistemista",
+   "linkedin_url": "https://www.linkedin.com/in/luca-galetti-382910475/"
+  },
+  {
+   "name": "Matteo Capuano",
+   "role": "Company Owner & CEO - Beta Tool S.r.L.",
+   "linkedin_url": "https://www.linkedin.com/in/matteo-capuano-3141592/"
+  },
+  {
+   "name": "Jacopo Modena",
+   "role": "Help desk presso Beta Tool srl",
+   "linkedin_url": "https://www.linkedin.com/in/jacopo-modena-2718281aa/"
+  },
+  {
+   "name": "Piero Tinnari",
+   "role": "Company Owner & CEO at Beta Tool S.r.L.",
+   "linkedin_url": "https://www.linkedin.com/in/piero-tinnari-5a1c93f0/"
+  },
+  {
+   "name": "Gianluca Romanoli",
+   "role": "Executive Manager presso Beta Tool S.r.L.",
+   "linkedin_url": "https://www.linkedin.com/in/gianluca-romanoli-7e44c0a21/"
+  },
+  {
+   "name": "Valentino Borrini",
+   "role": "Tecnico commerciale",
+   "linkedin_url": "https://www.linkedin.com/in/valentino-borrini-8f3d21b6/"
+  },
+  {
+   "name": "Andrea Carini",
+   "role": "Key account manager senior presso Beta Tool S.r.L.",
+   "linkedin_url": "https://www.linkedin.com/in/andrea-carini-6d02b7c9/"
+  },
+  {
+   "name": "Mattia Bianchelli",
+   "role": "Key Account Manager presso Beta Tool S.r.L.",
+   "linkedin_url": "https://www.linkedin.com/in/mattia-bianchelli/"
+  }
+ ],
+ "profile_headline": [
+  "Enrico Nerini",
+  "Acme Ventures - Company Builder"
+ ],
+ "people_page": [
+  {
+   "name": "Mario Rossi",
+   "role": "Head of Partnerships at ACME",
+   "linkedin_url": "https://it.linkedin.com/in/mario-rossi/"
+  },
+  {
+   "name": "Anna Bianchi",
+   "role": "500+ connections",
+   "linkedin_url": "https://www.linkedin.com/in/anna-b/"
+  }
+ ],
+ "employees": [
+  {
+   "name": "Davide M.",
+   "role": "",
+   "linkedin_url": "https://it.linkedin.com/in/davide-m-123/"
+  },
+  {
+   "name": "Luca & Co",
+   "role": "",
+   "linkedin_url": "https://it.linkedin.com/in/luca/"
+  }
+ ],
+ "match_target_role": {
+  "Head of Partnerships": 2,
+  "Responsabile Commerciale Gruppo Insoft": 15,
+  "Co-Founder & CTO": 33,
+  "Partner Account Manager": null,
+  "Senior Partner": 6,
+  "CEO": 32,
+  "Sales Manager Italia": 18,
+  "Software Engineer": null,
+  "Direttore Generale": 38,
+  "VP Business Development": 7,
+  "Business Development Representative": 7,
+  "": null,
+  "Chief Sales Officer": 22,
+  "BDR": 29,
+  "Owner": 36
+ },
+ "sorted": [
+  "Beta",
+  "Gamma",
+  "Epsilon",
+  "Zeta",
+  "alfa",
+  "ALFA",
+  "delta"
+ ],
+ "pick": [
+  [
+   [
+    "Mario Rossi",
+    "· 2nd",
+    "He/Him",
+    "Head of Sales"
+   ],
+   [
+    "Mario Rossi",
+    "Head of Sales"
+   ]
+  ],
+  [
+   [
+    "Anna",
+    "Anna",
+    "500+ connections",
+    "Connect"
+   ],
+   [
+    "Anna",
+    "500+ connections"
+   ]
+  ],
+  [
+   [],
+   [
+    "",
+    ""
+   ]
+  ],
+  [
+   [
+    "  ",
+    "X"
+   ],
+   [
+    "X",
+    ""
+   ]
+  ],
+  [
+   [
+    "Luca",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "Founder"
+   ],
+   [
+    "Luca",
+    "Founder"
+   ]
+  ],
+  [
+   [
+    "Sara",
+    "Product Owner | PSPO I"
+   ],
+   [
+    "Sara",
+    "Product Owner | PSPO I"
+   ]
+  ]
+ ],
+ "html_to_text": "ACME Informatica S.r.l. | Home \n Benvenuti\n\n ACME INFORMATICA SRL – P.IVA IT 072.071.200.10 - C.F. 07207120010\n\nCod. Fisc. e Partita IVA: 01234567890 Contatti Privacy \n x m Chi siamo Azienda \n LinkedIn s \n g",
+ "vat_numbers_in": [
+  "07207120010",
+  "01234567890"
+ ],
+ "contains_vat": {
+  "07207120010": true,
+  "01234567890": true,
+  "99999999999": false,
+  "1234": false
+ },
+ "normalize_vat": {
+  "IT 072.071.200.10": "07207120010",
+  "123": "",
+  "RSSMRA80A01H501U": "",
+  "": ""
+ },
+ "name_on_page": [
+  [
+   "ACME Informatica S.r.l.",
+   "https://www.acme.it/",
+   "title"
+  ],
+  [
+   "ACME Informatica S.r.l.",
+   "https://www.foo.it/",
+   "title"
+  ],
+  [
+   "Benvenuti Srl",
+   "https://www.foo.it/",
+   "text"
+  ],
+  [
+   "XY",
+   "https://www.xy.it/",
+   ""
+  ],
+  [
+   "Nessuno Spa",
+   "https://www.foo.it/",
+   ""
+  ]
+ ],
+ "page_titles": [
+  "ACME Informatica S.r.l. | Home",
+  "ACME Informatica"
+ ],
+ "contact_urls": [
+  "https://www.acme.it/contatti/",
+  "https://www.acme.it/privacy-policy",
+  "https://www.acme.it/chi-siamo"
+ ],
+ "site_urls": {
+  "www.acme.it/it/": [
+   "https://www.acme.it/it/",
+   "https://www.acme.it/",
+   "https://acme.it/"
+  ],
+  "https://acme.it": [
+   "https://acme.it",
+   "https://www.acme.it/",
+   "https://acme.it/"
+  ],
+  "ACME S.P.A.": [],
+  "": []
+ },
+ "slugs_regex": [
+  "acme-informatica",
+  "setup",
+  "ACME-Group"
+ ]
+}

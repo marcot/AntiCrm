@@ -1,0 +1,47 @@
+bin/
+obj/
+node_modules/
+dist/
+/data/
+.env
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+src/AntiCrm.Api/wwwroot/
+
+# Artefatti degli strumenti locali
+.pi/
+graphify-out/
+# Dati personali reali: non vanno versionati
+FINALE-*.xlsx
+out/
+
+# Sito pubblico (Astro)
+src/AntiCrm.Site/.astro/
+src/AntiCrm.Site/dist/
+
+# Stato locale di Impeccable (sessioni di domande, confronti, mock)
+.impeccable/questions/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/
+
+# Export di dati reali di produzione: solo locale, mai in git
+anticrm-production-*.xlsx
+
+# Log e snapshot delle sessioni Playwright MCP
+.playwright-mcp/
+# Output di lavoro con dati reali
+outputs/
+# Chiavi ASP.NET Data Protection: mai versionate
+**/Data/keys/
+# Foglio di calcolo: dati reali, mai in git
+*.xlsx
+
+# File di contesto per gli assistenti AI: restano in locale
+.impeccable/
+.scratch/
+AGENTS.md
+PRODUCT.md
+DESIGN.md
