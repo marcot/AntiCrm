@@ -4,6 +4,17 @@ A small, self-hosted CRM for **B2B prospecting**. It keeps Companies and Contact
 
 > **Status:** v1 is implemented and in daily use. The UI and the user guide are available in English and Italian; code comments and test names are mostly in Italian.
 
+![Companies list with filters, saved views and qualifications](docs/images/companies.png)
+
+<details>
+<summary>More: enrichment suggestions waiting for review</summary>
+
+![Enrichment suggestions with confidence levels, to accept or reject](docs/images/suggestions.png)
+
+</details>
+
+<sub>Screenshots use fictitious demo data. Field names and seeded values are in Italian by default.</sub>
+
 ## Features
 
 - **Companies and Contacts** — dense lists with full-text search (SQLite FTS5), filters, saved and shared views, CSV/XLSX export, per-field change history, soft-delete bin.
