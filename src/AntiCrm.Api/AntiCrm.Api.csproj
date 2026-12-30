@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\AntiCrm.Enrichment\AntiCrm.Enrichment.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="CsvHelper" Version="33.1.0" />
+    <PackageReference Include="DotNetEnv" Version="3.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.SpaProxy" Version="10.0.15" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.2.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Front-end React ospitato da ASP.NET Core: `dotnet run` avvia anche Vite tramite SpaProxy,
+         `dotnet publish` compila la SPA dentro wwwroot. -->
+    <SpaRoot>..\AntiCrm.Web\</SpaRoot>
+    <SpaProxyServerUrl>http://localhost:5173/app/</SpaProxyServerUrl>
+    <!-- Sito pubblico statico (Astro): `dotnet publish` lo compila e lo mette alla radice di wwwroot; l'app sta in wwwroot/app. -->
+    <SiteRoot>..\AntiCrm.Site\</SiteRoot>
+    <SpaProxyLaunchCommand>npm run dev</SpaProxyLaunchCommand>
+    <!-- Nel Dockerfile la SPA è compilata in uno stage Node separato: -p:BuildSpa=false -->
+    <BuildSpa Condition="'$(BuildSpa)' == ''">true</BuildSpa>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="$(SpaRoot)**" />
+    <None Remove="$(SpaRoot)**" />
+    <Content Remove="$(SiteRoot)**" />
+    <None Remove="$(SiteRoot)**" />
+  </ItemGroup>
+
+  <!-- Prima esecuzione: installa le dipendenze npm se mancano. -->
+  <Target Name="NpmInstall" BeforeTargets="Build" Condition="'$(Configuration)' == 'Debug' And '$(BuildSpa)' == 'true' And !Exists('$(SpaRoot)node_modules')">
+    <Message Importance="high" Text="Installazione delle dipendenze npm del front-end..." />
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm install" />
+  </Target>
+
+  <!-- dotnet publish: compila la SPA e la include in wwwroot. -->
+  <Target Name="PublishSpa" AfterTargets="ComputeFilesToPublish" Condition="'$(BuildSpa)' == 'true'">
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm ci" />
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npx vite build --outDir &quot;$(MSBuildProjectDirectory)/obj/spa&quot; --emptyOutDir" />
+    <ItemGroup>
+      <SpaFiles Include="$(MSBuildProjectDirectory)/obj/spa/**" />
+      <ResolvedFileToPublish Include="@(SpaFiles)" RelativePath="wwwroot/app/%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    </ItemGroup>
+  </Target>
+
+  <!-- dotnet publish: compila anche il sito pubblico e lo mette alla radice di wwwroot. -->
+  <Target Name="PublishSite" AfterTargets="ComputeFilesToPublish" Condition="'$(BuildSpa)' == 'true'">
+    <Exec WorkingDirectory="$(SiteRoot)" Command="npm ci" />
+    <Exec WorkingDirectory="$(SiteRoot)" Command="npm run build" />
+    <ItemGroup>
+      <SiteFiles Include="$(SiteRoot)dist/**" />
+      <ResolvedFileToPublish Include="@(SiteFiles)" RelativePath="wwwroot/%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    </ItemGroup>
+  </Target>
+
+</Project>

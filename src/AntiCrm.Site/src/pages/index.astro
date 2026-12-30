@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base
+  title="anticrm — aziende e contatti, con tutta la loro storia"
+  description="Un CRM piccolo per aziende e contatti: importi da Excel, gli arricchimenti propongono e decidi tu, ogni modifica resta nello storico. Beta su iscrizione."
+  path="/"
+>
+  <div class="lettera cintura">
+    <h1>Aziende e contatti, con <em>tutta la loro storia.</em></h1>
+
+    <div class="corpo">
+      <div class="testo">
+        <p class="saluto">Ciao,</p>
+        <p>
+          anticrm è un CRM piccolo, per chi lavora con liste di aziende e di persone. Le importi da Excel, le cerchi e le filtri,
+          le riesporti quando serve — e <strong>ogni modifica resta nello storico</strong>, campo per campo.
+        </p>
+        <p>
+          Gli arricchimenti non scrivono di nascosto: cercano l'email, la pagina LinkedIn, il sito dell'azienda e ti
+          <strong>propongono</strong> cosa cambiare. Accetti o rifiuti tu; oppure li lasci applicarsi da soli solo sopra una
+          soglia di sicurezza che imposti tu.
+        </p>
+        <p>Dentro, oggi, trovi:</p>
+        <ul>
+          <li><strong>Liste di aziende e contatti</strong> con ricerca, filtri e viste salvate, da condividere o tenere per te.</li>
+          <li><strong>Una scheda per ogni record</strong>, con i contatti collegati e lo storico di ogni modifica.</li>
+          <li><strong>Report e dashboard</strong> per contare, raggruppare e riesportare quello che ti serve.</li>
+          <li><strong>Permessi per record, consensi GDPR e lista di esclusione</strong>: chi è escluso non viene arricchito né contattato.</li>
+        </ul>
+        <p>La beta è su iscrizione. Se ti interessa, lasciaci nome ed email.</p>
+        <p class="firma">— il team di anticrm</p>
+      </div>
+
+      <form class="tagliando" id="beta" action="/api/beta" method="post" novalidate aria-labelledby="beta-titolo">
+        <svg class="taglia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12" /></svg>
+        <h2 id="beta-titolo">Iscriviti alla beta</h2>
+        <p class="nota">Ti serve solo un nome e un indirizzo email.</p>
+
+        <p class="avviso" id="beta-avviso" role="alert" hidden></p>
+
+        <div class="campo">
+          <label for="beta-nome">Nome</label>
+          <input id="beta-nome" name="nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="beta-nome-errore" />
+          <p class="errore" id="beta-nome-errore" hidden></p>
+        </div>
+
+        <div class="campo">
+          <label for="beta-email">Email</label>
+          <input id="beta-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="beta-email-errore" />
+          <p class="errore" id="beta-email-errore" hidden></p>
+        </div>
+
+        <div class="campo">
+          <label for="beta-risposta" id="beta-domanda">Una domanda veloce…</label>
+          <input id="beta-risposta" name="risposta" type="text" inputmode="numeric" autocomplete="off" maxlength="3" required aria-describedby="beta-risposta-errore" />
+          <p class="errore" id="beta-risposta-errore" hidden></p>
+        </div>
+
+        <!-- Campo trappola: nascosto a chi usa il modulo, lo riempiono solo i programmi. -->
+        <div class="trappola" aria-hidden="true">
+          <label for="beta-sito">Non compilare questo campo</label>
+          <input id="beta-sito" name="sito" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div>
+          <label class="consenso">
+            <input id="beta-consenso" name="consenso" type="checkbox" aria-describedby="beta-consenso-errore" />
+            <span>
+              Acconsento a essere ricontattato/a per la beta di anticrm e al trattamento di nome ed email come descritto
+              nell'<a href="/privacy/">informativa sulla privacy</a>.
+            </span>
+          </label>
+          <p class="errore" id="beta-consenso-errore" hidden></p>
+        </div>
+
+        <button class="btn btn-primario" type="submit" id="beta-invia">Iscrivimi alla beta</button>
+        <noscript><p class="nojs">Per iscriverti serve JavaScript attivo nel browser.</p></noscript>
+      </form>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/beta-form'
+</script>

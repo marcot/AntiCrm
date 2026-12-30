@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro'
+
+// Il titolare del trattamento non è ancora stato indicato: finché `PRIVACY_TITOLARE` e `PRIVACY_CONTATTO` non sono impostati
+// al momento della build, la pagina lo dice in chiaro invece di inventare dati.
+const titolare = import.meta.env.PRIVACY_TITOLARE as string | undefined
+const contatto = import.meta.env.PRIVACY_CONTATTO as string | undefined
+const completa = Boolean(titolare && contatto)
+if (!completa) console.warn('\n[anticrm-site] ATTENZIONE: PRIVACY_TITOLARE e PRIVACY_CONTATTO non sono impostati: l\'informativa mostra un avviso al posto del titolare. Non pubblicare così.\n')
+---
+<Base
+  title="Informativa sulla privacy — anticrm"
+  description="Come trattiamo nome ed email di chi si iscrive alla beta di anticrm."
+  path="/privacy/"
+>
+  <article class="documento cintura">
+    <h1>Informativa sulla privacy</h1>
+    <p>Valida per l'iscrizione alla beta dal sito di anticrm. Ultimo aggiornamento: ottobre 2026.</p>
+
+    {!completa && (
+      <p class="bozza" role="note">
+        <strong>Informativa incompleta.</strong> Mancano la denominazione del titolare del trattamento e il suo contatto: vanno inseriti
+        prima di pubblicare il sito.
+      </p>
+    )}
+
+    <h2>Chi è il titolare del trattamento</h2>
+    <p>{completa ? <>{titolare} — contatto per la privacy: <a href={`mailto:${contatto}`}>{contatto}</a>.</> : 'Da indicare.'}</p>
+
+    <h2>Quali dati raccogliamo</h2>
+    <p>Quando ti iscrivi alla beta raccogliamo solo ciò che scrivi nel modulo: <strong>nome</strong> e <strong>indirizzo email</strong>. Registriamo
+      anche la data e l'ora del tuo consenso e la versione di questa informativa. Non conserviamo il tuo indirizzo IP né altri dati del
+      browser, e il sito non usa cookie né strumenti di tracciamento o statistiche.</p>
+
+    <h2>Perché e su quale base</h2>
+    <p>Usiamo nome ed email per contattarti a proposito della beta di anticrm e per capire quante persone sono interessate al
+      prodotto. La base giuridica è il tuo <strong>consenso</strong> (art. 6, par. 1, lett. a, del Regolamento UE 2016/679), che dai
+      spuntando la casella nel modulo.</p>
+
+    <h2>Per quanto tempo</h2>
+    <p>Fino a quando non revochi il consenso o chiedi di essere cancellato/a e, in ogni caso, non oltre la fine della fase di beta.</p>
+
+    <h2>A chi li comunichiamo</h2>
+    <p>Non vendiamo né cediamo i tuoi dati. Possono trattarli, per conto nostro, i fornitori tecnici che ospitano il servizio e
+      inviano le email di servizio (responsabili del trattamento).</p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedere in qualsiasi momento l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento e
+      l'opposizione, e puoi <strong>revocare il consenso</strong> quando vuoi, senza che ciò pregiudichi il trattamento già avvenuto. Puoi <a href="/api/public/privacy-requests/modulo">inviare la tua richiesta dal modulo dedicato</a> oppure scrivere al contatto indicato sopra.
+      Hai inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+  </article>
+</Base>

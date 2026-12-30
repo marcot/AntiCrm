@@ -1,0 +1,155 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    # Le modifiche alla sola documentazione non toccano né il codice né le build: niente CI.
+    paths-ignore: ['docs/**']
+  pull_request:
+    branches: [main, dev]
+    paths-ignore: ['docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: anticrm-${{ github.workflow }}-${{ github.ref }}
+  # Su main i rilasci si accodano: annullare una run in corso può lasciare la produzione su un commit vecchio
+  # (succede se si rilancia una run precedente mentre è in corso quella nuova). Altrove si annulla per risparmiare.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+# GitHub Actions usa runner hosted; Forgejo Actions usa il runner self-hosted (label `docker`, capacità 1: i job girano
+# uno alla volta). Lo storage di Docker sul runner è un HDD dell'array, condiviso con altri servizi: il collo di bottiglia
+# è l'I/O, non la CPU.
+# - I test .NET creano un database SQLite per ogni classe: /tmp è un tmpfs, così quelle scritture restano in RAM.
+# - Frontend e sito si buildano in un solo job, sull'immagine Node (la stessa versione del Dockerfile): un container,
+#   un checkout e nessun download di Node in meno. Parte dopo i test per non contendere l'I/O con loro.
+# setup-dotnet/setup-node si bloccavano nel runner: si usano immagini che hanno già SDK e Node.
+# - Il runner monta già cache persistenti di NuGet e npm (/root/.nuget/packages, /root/.npm): non serve actions/cache.
+# - Nelle pull request ogni job guarda i file cambiati rispetto al ramo di destinazione e salta il lavoro che non gli
+#   compete: i test .NET (~5 min) se la PR tocca solo frontend o sito, la build frontend (~2,5 min) se tocca solo il
+#   backend. Il job resta e termina con successo, così i controlli obbligatori della branch protection sono soddisfatti.
+#   Su main, con workflow_dispatch o se il confronto non riesce, si esegue sempre tutto.
+jobs:
+  test-dotnet:
+    name: Test .NET
+    runs-on: ${{ github.server_url == 'https://github.com' && 'ubuntu-latest' || 'docker' }}
+    # Le run sane finiscono in pochi minuti. Un tetto evita che un blocco di rete tenga il job fermo per mezz'ora.
+    timeout-minutes: 25
+    container:
+      image: mcr.microsoft.com/dotnet/sdk:10.0
+      # I database dei test (Path.GetTempPath) in RAM: sull'HDD del runner le scritture SQLite erano la metà del tempo.
+      # Il tmpfs conta nel limite di memoria del container (4 GB nella config del runner).
+      options: --tmpfs /tmp:rw,exec,size=1g
+    steps:
+      - name: Check out source
+        if: github.server_url == 'https://github.com'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Check out source
+        if: github.server_url != 'https://github.com'
+        env:
+          FORGEJO_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git init -q .
+          git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
+          git -c http.extraHeader="Authorization: token $FORGEJO_TOKEN" fetch --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+
+      - name: Detect relevant changes
+        id: scope
+        env:
+          FORGEJO_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          run=true
+          if [ "$EVENT" = pull_request ] && [ -n "$BASE" ] \
+             && git -c http.extraHeader="Authorization: token $FORGEJO_TOKEN" fetch -q --depth 1 origin "$BASE" 2>/dev/null \
+             && files=$(git diff --name-only "$BASE" HEAD); then
+            echo "$files" | sed 's/^/  cambiato: /'
+            if ! echo "$files" | grep -Evq '^(src/AntiCrm\.Web/|src/AntiCrm\.Site/|docs/)|\.md$'; then run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Lavoro necessario: $run"
+
+      - name: Restore .NET dependencies
+        if: steps.scope.outputs.run == 'true'
+        run: dotnet restore AntiCrm.sln
+
+      - name: Build .NET solution
+        if: steps.scope.outputs.run == 'true'
+        # Spegne i build server (nodi MSBuild, compilatore Roslyn) dopo la build: restando vivi durante i test occupavano
+        # memoria che, con il tmpfs, portava il job a ~3,4 GB sui 4 del limite.
+        run: |
+          dotnet build AntiCrm.sln --no-restore --configuration Release
+          dotnet build-server shutdown
+
+      - name: Run .NET tests
+        if: steps.scope.outputs.run == 'true'
+        # --blame-hang-timeout: se un test resta appeso, VSTest lo interrompe e salva il nome nel log invece di tacere.
+        run: dotnet test AntiCrm.sln --no-build --configuration Release --blame-hang-timeout 10m
+
+  build-frontend:
+    name: Build frontend e sito
+    needs: test-dotnet
+    runs-on: ${{ github.server_url == 'https://github.com' && 'ubuntu-latest' || 'docker' }}
+    timeout-minutes: 20
+    # Stessa versione di Node del Dockerfile. L'immagine completa (non slim) ha git per il checkout.
+    container: node:26-trixie
+    steps:
+      - name: Check out source
+        if: github.server_url == 'https://github.com'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Check out source
+        if: github.server_url != 'https://github.com'
+        env:
+          FORGEJO_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git init -q .
+          git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
+          git -c http.extraHeader="Authorization: token $FORGEJO_TOKEN" fetch --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+
+      - name: Detect relevant changes
+        id: scope
+        env:
+          FORGEJO_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          run=true
+          if [ "$EVENT" = pull_request ] && [ -n "$BASE" ] \
+             && git -c http.extraHeader="Authorization: token $FORGEJO_TOKEN" fetch -q --depth 1 origin "$BASE" 2>/dev/null \
+             && files=$(git diff --name-only "$BASE" HEAD); then
+            echo "$files" | sed 's/^/  cambiato: /'
+            if ! echo "$files" | grep -Eq '^(src/AntiCrm\.Web/|src/AntiCrm\.Site/|\.forgejo/)'; then run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Lavoro necessario: $run"
+
+      - name: Install dependencies
+        if: steps.scope.outputs.run == 'true'
+        # Timeout e retry di npm più stretti del default (5 min per richiesta): un pacchetto appeso si ritenta invece di bloccare il job.
+        # Le due installazioni partono insieme e usano la cache npm del runner (--prefer-offline).
+        run: |
+          opzioni="--no-audit --no-fund --prefer-offline --fetch-timeout=60000 --fetch-retries=5 --fetch-retry-maxtimeout=60000"
+          npm ci --prefix src/AntiCrm.Web $opzioni & web=$!
+          npm ci --prefix src/AntiCrm.Site $opzioni & sito=$!
+          wait $web && wait $sito
+
+      - name: Build frontend
+        if: steps.scope.outputs.run == 'true'
+        run: npm --prefix src/AntiCrm.Web run build
+
+      - name: Build public site
+        if: steps.scope.outputs.run == 'true'
+        run: npm --prefix src/AntiCrm.Site run build

@@ -1,0 +1,235 @@
+:root {
+  --radius: 0.55rem;
+  --background: oklch(0.995 0.002 235);
+  --foreground: oklch(0.22 0.035 238);
+  /* Setup stays on the same white system with a restrained cool tint. */
+  --setup: oklch(0.975 0.008 225);
+  /* Dashboard and report charts: the first three categories keep enough separation in both themes. */
+  --viz-1: #0b7285;
+  --viz-2: #c2412d;
+  --viz-3: #247a52;
+  --viz-altri: #7b8790;
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.39 0.105 205);
+  --primary-foreground: oklch(0.99 0.002 220);
+  --secondary: oklch(0.94 0.018 228);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.955 0.01 235);
+  --muted-foreground: oklch(0.46 0.028 240);
+  --accent: oklch(0.9 0.045 205);
+  --accent-foreground: oklch(0.26 0.065 214);
+  --destructive: oklch(0.54 0.19 27);
+  --border: oklch(0.87 0.018 235);
+  --input: oklch(0.72 0.025 235);
+  --ring: oklch(0.49 0.115 205);
+  --table-header: oklch(0.955 0.018 232);
+  --table-row-hover: oklch(0.975 0.012 210);
+  --table-row-selected: oklch(0.91 0.045 205);
+  --chart-1: oklch(0.54 0.13 205);
+  --chart-2: oklch(0.62 0.17 32);
+  --chart-3: oklch(0.58 0.12 155);
+  --chart-4: oklch(0.65 0.15 90);
+  --chart-5: oklch(0.57 0.15 300);
+
+  /* Rules in three steps, derived from the ink so they stay cool on any field. */
+  --rule-muted: color-mix(in oklch, var(--foreground) 8%, transparent);
+  --rule-base: color-mix(in oklch, var(--foreground) 12%, transparent);
+  --rule-strong: color-mix(in oklch, var(--foreground) 22%, transparent);
+  /* Etched controls: a 1px drop, a hairline ring and, on the primary, an inner highlight. */
+  --elevation-button:
+    0 1px 1.5px 0 rgb(0 0 0 / 0.1), 0 0 0 0.5px rgb(0 0 0 / 0.14);
+  --elevation-button-primary:
+    0 1px 1.5px 0 rgb(0 0 0 / 0.2), 0 0 0 0.5px rgb(0 0 0 / 0.5),
+    inset 0 1px 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 2px 0 rgb(0 0 0 / 0.1);
+
+  --sidebar: oklch(0.968 0.009 235);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.9 0.04 205);
+  --sidebar-accent-foreground: oklch(0.25 0.065 214);
+  --sidebar-border: oklch(0.875 0.018 235);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  --background: oklch(0.17 0.022 240);
+  --foreground: oklch(0.94 0.012 232);
+  /* In dark mode Setup is only one tonal step deeper than the workspace. */
+  --setup: oklch(0.15 0.024 240);
+  --viz-1: #4eb4c5;
+  --viz-2: #e27a60;
+  --viz-3: #57b889;
+  --viz-altri: #87929a;
+  --card: oklch(0.215 0.022 240);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.245 0.024 240);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.73 0.105 202);
+  --primary-foreground: oklch(0.18 0.03 238);
+  --secondary: oklch(0.28 0.026 240);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.255 0.022 240);
+  --muted-foreground: oklch(0.76 0.018 235);
+  --accent: oklch(0.31 0.05 204);
+  --accent-foreground: oklch(0.94 0.018 220);
+  --destructive: oklch(0.7 0.17 27);
+  --border: oklch(0.37 0.023 240);
+  --input: oklch(0.48 0.028 240);
+  --ring: oklch(0.7 0.1 202);
+  --table-header: oklch(0.245 0.025 240);
+  --table-row-hover: oklch(0.255 0.035 215);
+  --table-row-selected: oklch(0.32 0.055 205);
+  --chart-1: oklch(0.65 0.15 205);
+  --chart-2: oklch(0.7 0.16 32);
+  --chart-3: oklch(0.69 0.13 155);
+  --chart-4: oklch(0.76 0.15 90);
+  --chart-5: oklch(0.68 0.15 300);
+
+  --elevation-button:
+    0 1px 2px 0 rgb(0 0 0 / 0.4), 0 0 0 0.5px rgb(255 255 255 / 0.2),
+    0 -0.5px 0 0 rgb(255 255 255 / 0.1);
+  --elevation-button-primary:
+    0 1px 2px 0 rgb(0 0 0 / 0.4), 0 0 0 0.5px rgb(255 255 255 / 0.3),
+    inset 0 1px 1px 0 rgb(255 255 255 / 0.25);
+
+  --sidebar: oklch(0.195 0.022 240);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.31 0.05 204);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: oklch(0.35 0.023 240);
+  --sidebar-ring: var(--ring);
+}
+
+/* Setup is the same instrument on a slightly tinted field, not a second visual language. */
+[data-area='setup'] {
+  --background: oklch(0.975 0.008 225);
+  --foreground: oklch(0.22 0.035 238);
+  --setup: oklch(0.975 0.008 225);
+  --card: oklch(0.99 0.004 225);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0.001 225);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.39 0.105 205);
+  --primary-foreground: oklch(0.99 0.002 220);
+  --secondary: oklch(0.93 0.022 225);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.945 0.015 225);
+  --muted-foreground: oklch(0.46 0.028 240);
+  --accent: oklch(0.91 0.04 205);
+  --accent-foreground: oklch(0.26 0.065 214);
+  --border: oklch(0.85 0.022 225);
+  --input: oklch(0.7 0.026 225);
+  --ring: oklch(0.49 0.115 205);
+  --table-header: oklch(0.945 0.02 225);
+  --table-row-hover: oklch(0.97 0.016 215);
+  --table-row-selected: oklch(0.9 0.04 205);
+  --sidebar: oklch(0.95 0.012 225);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.9 0.04 205);
+  --sidebar-accent-foreground: oklch(0.25 0.065 214);
+  --sidebar-border: oklch(0.86 0.022 225);
+  --sidebar-ring: var(--ring);
+}
+
+[data-area='setup'] [data-sidebar='sidebar'] {
+  --muted-foreground: oklch(0.46 0.028 240);
+}
+
+.dark [data-area='setup'] {
+  --background: oklch(0.15 0.024 240);
+  --foreground: oklch(0.94 0.012 232);
+  --setup: oklch(0.15 0.024 240);
+  --card: oklch(0.205 0.022 240);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.235 0.024 240);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.73 0.105 202);
+  --primary-foreground: oklch(0.18 0.03 238);
+  --secondary: oklch(0.27 0.026 240);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.245 0.022 240);
+  --muted-foreground: oklch(0.76 0.018 235);
+  --accent: oklch(0.31 0.05 204);
+  --accent-foreground: oklch(0.94 0.018 220);
+  --border: oklch(0.35 0.023 240);
+  --input: oklch(0.46 0.028 240);
+  --ring: oklch(0.7 0.1 202);
+  --table-header: oklch(0.235 0.025 240);
+  --table-row-hover: oklch(0.25 0.035 215);
+  --table-row-selected: oklch(0.31 0.055 205);
+  --sidebar: oklch(0.18 0.022 240);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.29 0.05 204);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: oklch(0.33 0.023 240);
+  --sidebar-ring: var(--ring);
+}
+
+@theme inline {
+  --font-inter: 'Inter', sans-serif;
+  --font-manrope: 'Manrope', sans-serif;
+  --font-dm-sans: 'DM Sans', sans-serif;
+  --font-plus-jakarta-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-work-sans: 'Work Sans', sans-serif;
+  --font-ibm-plex-sans: 'IBM Plex Sans', sans-serif;
+  --font-source-sans-3: 'Source Sans 3', sans-serif;
+  --font-nunito-sans: 'Nunito Sans', sans-serif;
+  --font-figtree: 'Figtree', sans-serif;
+  --font-system:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-setup: var(--setup);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-table-header: var(--table-header);
+  --color-table-row-hover: var(--table-row-hover);
+  --color-table-row-selected: var(--table-row-selected);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-rule-muted: var(--rule-muted);
+  --color-rule-base: var(--rule-base);
+  --color-rule-strong: var(--rule-strong);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
